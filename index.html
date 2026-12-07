@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Зерно — каталог кофе, чая и аксессуаров</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./index.html" aria-label="Зерно, главная">
+        <span class="bean" aria-hidden="true"></span>
+        зерно<span class="wordmark-dot" aria-hidden="true">.</span>
+      </a>
+      <a class="header-link" href="#catalog">Каталог</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="hero-label">Кофе · Чай · Аксессуары</p>
+        <h1 id="page-title">Хороший день<br>начинается <em>с чашки.</em></h1>
+        <a class="hero-link" href="#catalog">
+          Смотреть каталог <span aria-hidden="true">↘</span>
+        </a>
+      </div>
+      <img class="hero-image" src="./images/hero.webp" alt="" width="1200" height="800" fetchpriority="high">
+    </section>
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title">Каталог</h2>
+        <p id="result-count" class="result-count" role="status"></p>
+      </div>
+
+      <div class="toolbar">
+        <div id="categories" class="categories" role="group" aria-label="Категории товаров"></div>
+
+        <div class="form-controls">
+          <div class="search-control">
+            <label class="sr-only" for="search">Поиск по названию</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Поиск по названию" autocomplete="off">
+          </div>
+
+          <div class="sort-control">
+            <label class="sr-only" for="sort">Сортировка</label>
+            <select id="sort">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <ul id="products" class="product-grid" aria-label="Товары"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h3>Товары не найдены</h3>
+        <p>Попробуйте другое название или выберите категорию «Все».</p>
+        <button id="reset" type="button" class="reset-button">Сбросить фильтры</button>
+      </div>
+
+      <p id="catalog-error" role="alert" hidden>Не удалось загрузить каталог. Распакуйте весь архив и снова откройте index.html.</p>
+      <noscript><p>Для поиска и просмотра товаров включите JavaScript.</p></noscript>
+    </section>
+  </main>
+
+  <script>
+    function loadOfflineCatalog() {
+      const script = document.createElement('script');
+      script.src = './catalog-offline.js';
+      script.addEventListener('error', () => {
+        document.querySelector('#catalog-error').hidden = false;
+      });
+      document.head.append(script);
+    }
+
+    if (window.location.protocol === 'file:') {
+      loadOfflineCatalog();
+    } else {
+      const catalogEntry = document.createElement('script');
+      catalogEntry.type = 'module';
+      catalogEntry.src = './app.js';
+      catalogEntry.addEventListener('error', loadOfflineCatalog);
+      document.head.append(catalogEntry);
+    }
+  </script>
+</body>
+</html>
